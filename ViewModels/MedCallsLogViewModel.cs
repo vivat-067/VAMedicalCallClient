@@ -103,7 +103,7 @@ public partial class MedCallsLogViewModel : ReactiveObject, IRoutableViewModel, 
                          .Select(call => call != null);
 
         SendCallsCommand = ReactiveCommand.Create(() => { });
-        CreateCallCommand = ReactiveCommand.Create(() => { });
+        CreateCallCommand = ReactiveCommand.CreateFromTask(ExecuteCreateCall);
         EditCallCommand = ReactiveCommand.CreateFromTask(ExecuteEditCall, isCallSelected);
 
         DeleteCallCommand = ReactiveCommand.Create(() =>
@@ -159,6 +159,28 @@ public partial class MedCallsLogViewModel : ReactiveObject, IRoutableViewModel, 
         return await _apiService.GetCallsAsync();
     }
 
+
+    private async Task ExecuteCreateCall()
+    {
+        // Получаем новый номер из генератора (или вычисляем следующий по списку)
+        //int nextNumber = _callNumberGenerator.GetNextNumber();        
+        int nextNumber = _allSourceCalls.Count > 0 ? _allSourceCalls.Max(c => c.Number) + 1 : 1;
+
+        var editorVm = new CallEditorViewModel(callToEdit: null, generatedNumber: nextNumber);
+        var createdCall = await ShowCallEditorInteraction.Handle(editorVm);
+
+        if (createdCall != null)
+        {
+            _allSourceCalls.Insert(0, createdCall);
+            RecalculateStatuses();
+            ApplyFilter(SelectedStatusFilter);
+
+            if (Calls.Contains(createdCall))
+            {
+                SelectedCall = createdCall;
+            }
+        }
+    }
 
     private async Task ExecuteEditCall()
     {

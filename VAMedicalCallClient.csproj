@@ -6,8 +6,8 @@
     <Nullable>enable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
 	<ApplicationIcon>Assets\app-logo.ico</ApplicationIcon>
-	<AssemblyVersion>2026.06.1113.1203</AssemblyVersion>
-	<FileVersion>2026.06.1113.1203</FileVersion>
+	<AssemblyVersion>2026.11.1114.1552</AssemblyVersion>
+	<FileVersion>2026.11.1114.1552</FileVersion>
   </PropertyGroup>
 
   <ItemGroup>

@@ -31,7 +31,7 @@ public partial class CallEditorViewModel : ViewModelBase
     // Редактируемые поля
     [Reactive] public partial CallType TypeOfCall { get; set; }
     [Reactive] public partial CallStatus Status { get; set; }
-    [Reactive] public partial int Number { get; set; }
+    [Reactive] public partial int? Number { get; set; }
     [Reactive] public partial string PatientName { get; set; } = string.Empty;
     [Reactive] public partial int? Age { get; set; }
     [Reactive] public partial string AddressStreet { get; set; } = string.Empty;
@@ -48,10 +48,10 @@ public partial class CallEditorViewModel : ViewModelBase
     public ReactiveCommand<Unit, Unit> CancelCommand { get; }
     public Interaction<MedicalCall?, Unit> CloseDialogInteraction { get; } = new();
 
-    public CallEditorViewModel(MedicalCall? callToEdit = null)
+    public CallEditorViewModel(MedicalCall? callToEdit = null, int? generatedNumber = null)
     {
-        IsNewCall = callToEdit == null;
-        WindowTitle = IsNewCall ? "Новая заявка вызова СМП" : $"Редактирование заявки №{callToEdit!.Number}";
+     
+        IsNewCall = callToEdit == null;        
 
         _sourceCall = callToEdit ?? new MedicalCall
         {
@@ -65,7 +65,7 @@ public partial class CallEditorViewModel : ViewModelBase
         // Копируем данные в свойства формы
         TypeOfCall = _sourceCall.TypeOfCall;
         Status = (CallStatus)_sourceCall.StatusId;
-        Number = _sourceCall.Number;
+       
         PatientName = _sourceCall.PatientName;
         Age = _sourceCall.Age;
         AddressStreet = _sourceCall.AddressStreet;
@@ -77,11 +77,20 @@ public partial class CallEditorViewModel : ViewModelBase
         PaymentType = string.IsNullOrWhiteSpace(_sourceCall.PaymentType) ? "ОМС" : _sourceCall.PaymentType;
         Cost = _sourceCall.Cost;
 
+
+        Number = IsNewCall ? generatedNumber : _sourceCall.Number;
+
+        WindowTitle = IsNewCall
+         ? (Number.HasValue ? $"Новая заявка №{Number}" : "Новая заявка вызова СМП")
+         : $"Редактирование заявки №{_sourceCall.Number}";
+
         // Валидация: ФИО и улица обязательны для сохранения
         var canSave = this.WhenAnyValueUnsafe(
+            x => x.Number,
             x => x.PatientName,
             x => x.AddressStreet,
-            (patientName, addressStreet) =>
+                (number, patientName, addressStreet) =>
+                 number is > 0 &&
                 !string.IsNullOrWhiteSpace(patientName) && !string.IsNullOrWhiteSpace(addressStreet));
 
         SaveCommand = ReactiveCommand.CreateFromTask(SaveAsync, canSave);
@@ -93,7 +102,7 @@ public partial class CallEditorViewModel : ViewModelBase
         // Переносим данные из формы обратно в объект заявки
         _sourceCall.TypeOfCall = TypeOfCall;
         _sourceCall.StatusId = (int)Status;
-        _sourceCall.Number = Number;
+        _sourceCall.Number = Number!.Value;
         _sourceCall.PatientName = PatientName.Trim();
         _sourceCall.Age = Age;
         _sourceCall.AddressStreet = AddressStreet.Trim();
