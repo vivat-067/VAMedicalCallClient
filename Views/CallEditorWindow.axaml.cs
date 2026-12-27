@@ -25,7 +25,7 @@ public partial class CallEditorWindow : ReactiveWindow<CallEditorViewModel>
             vm.CloseDialogInteraction
                 .RegisterHandler(interaction =>
                 {
-                    // Передаем результат (сохраненный MedicalCall или null) в ShowDialog<MedicalCall?>
+                    // результат (сохраненный MedicalCall или null)
                     Close(interaction.Input);
                     interaction.SetOutput(Unit.Default);
                 })

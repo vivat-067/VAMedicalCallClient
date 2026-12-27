@@ -134,10 +134,10 @@
                          <DataGridTextColumn Header="Номер" Binding="{Binding Number}" Width="85" />
                          <DataGridTextColumn Header="Дата вызова" Binding="{Binding CallDate, StringFormat='{}{0:dd.MM.yyyy}'}" Width="120" />
                          <DataGridTextColumn Header="Прием" Binding="{Binding ReceptionTime, StringFormat='{}{0:HH:mm}'}" Width="80" />
-                         <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="150" />
+                         <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="Auto" />
 
                          <!-- ПАЦИЕНТ -->
-                         <DataGridTextColumn Header="ФИО" Binding="{Binding PatientName}" Width="180" />
+                         <DataGridTextColumn Header="ФИО" Binding="{Binding PatientName}" Width="250" />
                          <DataGridTextColumn Header="Дата рождения" Binding="{Binding DateOfBirth, StringFormat='{}{0:dd.MM.yyyy}'}" Width="120" />
                          <DataGridTextColumn Header="Возраст" Binding="{Binding Age}" Width="75" />
                          <DataGridTextColumn Header="Контакт" Binding="{Binding ContactInfo}" Width="180" />

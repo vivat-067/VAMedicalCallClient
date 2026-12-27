@@ -24,7 +24,7 @@
                 <TextBox Grid.Column="1"
                          Text="{Binding Number}"
                          IsReadOnly="{Binding IsNewCall}"
-                         Watermark="Автогенерация"
+                         PlaceholderText="Автогенерация"
                          Margin="0,0,15,0"/>
 
                 <TextBlock Grid.Column="2" Text="Статус:" VerticalAlignment="Center"/>
@@ -78,6 +78,8 @@
                 <TextBlock Grid.Column="0" Text="Примечание:" VerticalAlignment="Center"/>
                 <TextBox Grid.Column="1" Text="{Binding Comment}"/>
             </Grid>
+
+        
         </StackPanel>
 
         <!-- Row 3: Кнопки -->

@@ -64,7 +64,7 @@ public partial class MedCallsLogView : ReactiveUserControl<MedCallsLogViewModel>
     }
     private void InitializeComponent()
     {
-        AvaloniaXamlLoader.Load(this);
+       AvaloniaXamlLoader.Load(this);
     }
 
 
