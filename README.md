@@ -45,6 +45,10 @@
 2. Запустите исполняемый файл сервера тестовых данных.    
 3. Запустите исполняемый файл приложения.
 
+<p align="center">
+   <img src="Doc/AppScr_01.png" alt="Интерфейс приложения">
+</p>
+
 ### Дополнительно/Additional
 Код данного проекта предоставлен как прототоип исключительно для демонстрации навыков разработки в рамках тестового задания.   
 This project code is provided solely to demonstrate development skills as evaluation part of a test assignment.
